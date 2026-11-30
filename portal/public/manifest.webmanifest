@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "Notivo - NMC Notice Monitor",
+  "short_name": "Notivo",
+  "description": "Monitor NMC notices and manage email alerts.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f8fc",
+  "theme_color": "#06285d",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/notivo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/notivo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/notivo-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
