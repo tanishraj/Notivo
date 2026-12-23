@@ -15,7 +15,8 @@ COPY --from=build /app/portal/dist ./portal/dist
 COPY --from=build /app/migrations ./migrations
 COPY --from=build /app/node_modules/html-rewriter-wasm ./node_modules/html-rewriter-wasm
 # The server runs with plain `node`; npm, npx and corepack only add attack surface.
-RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client \
+  && rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
   && mkdir /data && chown node:node /data
 USER node
 EXPOSE 3000
