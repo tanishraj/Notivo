@@ -191,6 +191,8 @@ describe("portal history", () => {
     await runCycle(config, site(listing(["1"])), now, false, true);
     const fetcher = vi.fn(site(listing(["2"])));
     vi.stubGlobal("fetch", fetcher);
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(now);
     try {
       const response = await app.fetch(
         request("check", {
@@ -205,6 +207,7 @@ describe("portal history", () => {
         emails: { skipped: true },
       });
     } finally {
+      vi.useRealTimers();
       vi.unstubAllGlobals();
     }
     // The listing, plus a removal check for the notice not seen since the test clock. Never Resend.
